@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mark Jherico Magno · Automation Engineer</title>
+<meta name="description" content="Mark Jherico Magno — Automation engineer building AI agents, API integrations, and custom dashboards." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-elev: #111111;
+    --bg-card: #131313;
+    --line: #1f1f1f;
+    --line-bright: #2a2a2a;
+    --text: #e8e8e8;
+    --text-dim: #888;
+    --text-faint: #555;
+    --accent: #7cf57c;
+    --accent-dim: #4a9d4a;
+    --warn: #f5d77c;
+    --pink: #ff7cb3;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --display: 'Fraunces', Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Subtle grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Noise overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Top bar */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--text-dim);
+    position: relative;
+    z-index: 10;
+  }
+  .topbar .left { display: flex; gap: 8px; align-items: center; }
+  .topbar .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .topbar .right { display: flex; gap: 24px; }
+  .topbar a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .topbar a:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    padding: 80px 0 100px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .hero .label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero .label::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(48px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+  .hero h1 .accent {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .hero .tagline {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 620px;
+    line-height: 1.6;
+    margin-bottom: 48px;
+  }
+  .hero .tagline strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+  .hero .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    max-width: 800px;
+  }
+  .hero .meta-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .hero .meta-grid .key {
+    font-size: 11px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .hero .meta-grid .val {
+    font-size: 14px;
+    color: var(--text);
+  }
+  .hero .meta-grid .val.live::before {
+    content: '●';
+    color: var(--accent);
+    margin-right: 6px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* Section base */
+  section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+  .section-header .num {
+    font-family: var(--mono);
+    color: var(--text-faint);
+    font-size: 13px;
+  }
+  .section-header h2 {
+    font-family: var(--display);
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .section-header h2 .accent { color: var(--accent); font-style: italic; font-weight: 400; }
+
+  /* Build section */
+  .builds {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .build-cell {
+    background: var(--bg-card);
+    padding: 32px;
+    transition: background 0.2s;
+  }
+  .build-cell:hover { background: var(--bg-elev); }
+  .build-cell .icon {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .build-cell h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .build-cell p {
+    color: var(--text-dim);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* Projects */
+  .project {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 64px;
+    padding: 48px 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .project:first-of-type { border-top: none; padding-top: 0; }
+  .project .meta {
+    position: sticky;
+    top: 32px;
+  }
+  .project .meta .index {
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.2em;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .project .meta h3 {
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+  .project .meta .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .project .meta .stack span {
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid var(--line-bright);
+    color: var(--text-dim);
+    border-radius: 2px;
+  }
+
+  .project .body { font-size: 14px; }
+  .project .body .lead {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+  .project .body p {
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+  .project .body ul {
+    list-style: none;
+    margin-bottom: 24px;
+  }
+  .project .body ul li {
+    color: var(--text-dim);
+    padding: 6px 0 6px 20px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .project .body ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+  .project .body .placeholder {
+    margin-top: 24px;
+    border: 1px dashed var(--line-bright);
+    background: var(--bg-elev);
+    padding: 48px;
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 12px;
+    border-radius: 2px;
+  }
+  .project .body .placeholder::before {
+    content: '[ screenshot placeholder ]';
+    display: block;
+    color: var(--accent-dim);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .project .body .diagram {
+    margin-top: 24px;
+    border: 1px solid var(--line-bright);
+    background: var(--bg-elev);
+    padding: 0;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .project .body .diagram img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Stack section */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .stack-item {
+    background: var(--bg-card);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stack-item .name {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .stack-item .desc {
+    color: var(--text-faint);
+    font-size: 12px;
+  }
+
+  /* About */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about p {
+    color: var(--text-dim);
+    margin-bottom: 16px;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+  .about p strong { color: var(--text); font-weight: 500; }
+  .about .terminal {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    padding: 24px;
+    font-size: 12px;
+    line-height: 1.8;
+    border-radius: 2px;
+  }
+  .about .terminal .prompt {
+    color: var(--accent);
+    margin-right: 8px;
+  }
+  .about .terminal .out {
+    color: var(--text-dim);
+    margin-left: 16px;
+  }
+  .about .terminal .out span { color: var(--accent); }
+  .about .terminal .blink {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    background: var(--accent);
+    vertical-align: middle;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+
+  /* Contact */
+  .contact {
+    text-align: center;
+    padding: 100px 0;
+  }
+  .contact h2 {
+    font-family: var(--display);
+    font-size: clamp(40px, 6vw, 64px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+  .contact h2 .accent { color: var(--accent); font-style: italic; font-weight: 400; }
+  .contact p { color: var(--text-dim); font-size: 16px; margin-bottom: 40px; }
+  .contact .links {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+    border: 1px solid var(--line-bright);
+    padding: 32px 40px;
+    border-radius: 2px;
+    background: var(--bg-card);
+  }
+  .contact .links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: color 0.2s;
+  }
+  .contact .links a:hover { color: var(--accent); }
+  .contact .links a .label {
+    color: var(--text-faint);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    width: 80px;
+  }
+  .contact .links a .val { color: inherit; }
+
+  /* Footer */
+  footer {
+    padding: 32px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .wrap { padding: 0 20px; }
+    .topbar { padding: 16px 20px; }
+    .topbar .right { gap: 16px; }
+    .hero { padding: 56px 0 64px; }
+    .builds { grid-template-columns: 1fr; }
+    .project { grid-template-columns: 1fr; gap: 24px; }
+    .project .meta { position: static; }
+    .about { grid-template-columns: 1fr; gap: 32px; }
+    section { padding: 56px 0; }
+    .section-header h2 { font-size: 28px; }
+  }
+
+  /* Reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Outcomes block inside projects */
+  .project .body .outcomes {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: var(--bg-elev);
+    border-left: 2px solid var(--accent);
+    border-radius: 2px;
+  }
+  .project .body .outcomes .outcomes-label {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .project .body .outcomes ul {
+    margin-bottom: 0;
+  }
+  .project .body .outcomes ul li {
+    color: var(--text);
+    padding: 4px 0 4px 18px;
+  }
+  .project .body .outcomes ul li::before {
+    content: '✓';
+    color: var(--accent);
+  }
+
+  /* Differentiator section */
+  .differentiator {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .differentiator .quote {
+    font-family: var(--display);
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.25;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    max-width: 900px;
+    color: var(--text);
+  }
+  .differentiator .quote .accent {
+    color: var(--accent);
+    font-style: italic;
+  }
+  .differentiator .quote-meta {
+    margin-top: 32px;
+    font-size: 12px;
+    color: var(--text-faint);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* Recent / Now section */
+  .recent-list {
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .recent-list li {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 32px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+  }
+  .recent-list li .date {
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .recent-list li .desc {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+  .recent-list li .desc strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Code snippet block */
+  .code-block {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 32px;
+  }
+  .code-block .code-header {
+    background: #0e0e0e;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .code-block .code-header .file {
+    color: var(--text);
+  }
+  .code-block .code-header .lang {
+    color: var(--accent);
+  }
+  .code-block pre {
+    padding: 24px;
+    margin: 0;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .code-block .kw { color: #ff7cb3; }
+  .code-block .str { color: #7cf57c; }
+  .code-block .com { color: #555; font-style: italic; }
+  .code-block .fn { color: #f5d77c; }
+  .code-block .var { color: #87ceeb; }
+
+  /* Grouped stack */
+  .stack-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+  }
+  .stack-group .group-label {
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .stack-group .group-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .stack-group .group-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .stack-group .group-item .name {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .stack-group .group-item .desc {
+    color: var(--text-faint);
+    font-size: 12px;
+  }
+  @media (max-width: 768px) {
+    .recent-list li { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="left">
+    <span class="dot"></span>
+    <span>mark@automation:~$</span>
+  </div>
+  <div class="right">
+    <a href="#work">work</a>
+    <a href="#stack">stack</a>
+    <a href="#about">about</a>
+    <a href="#contact">contact</a>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="label">Automation Engineer / Manila, PH</div>
+    <h1>
+      Mark Jherico<br/>
+      <span class="accent">Magno</span>
+    </h1>
+    <p class="tagline">
+      I build <strong>AI agents</strong>, custom <strong>API integrations</strong>, and <strong>automation systems</strong> that run quietly on a server somewhere — handling the boring stuff so people can focus on the work that matters.
+    </p>
+    <div class="meta-grid">
+      <div>
+        <span class="key">Status</span>
+        <span class="val live">Available · Full-time</span>
+      </div>
+      <div>
+        <span class="key">Stack</span>
+        <span class="val">Node.js · APIs · LLMs</span>
+      </div>
+      <div>
+        <span class="key">Based in</span>
+        <span class="val">Philippines</span>
+      </div>
+      <div>
+        <span class="key">Currently</span>
+        <span class="val">BSIT student</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I BUILD -->
+  <section id="work">
+    <div class="section-header">
+      <span class="num">01 ——</span>
+      <h2>What I <span class="accent">build</span></h2>
+    </div>
+    <div class="builds">
+      <div class="build-cell">
+        <div class="icon">// agents</div>
+        <h3>AI Agents</h3>
+        <p>Smart-reply bots, classification systems, and decision agents that read messages, understand intent, and respond appropriately. Built on Claude and OpenAI APIs.</p>
+      </div>
+      <div class="build-cell">
+        <div class="icon">// integrations</div>
+        <h3>API Integrations</h3>
+        <p>Reverse-engineering internal APIs, handling cookie/OAuth auth flows, building rate-limited workers that run 24/7. Webhook ingestion and Slack delivery.</p>
+      </div>
+      <div class="build-cell">
+        <div class="icon">// dashboards</div>
+        <h3>Dashboards</h3>
+        <p>Custom Express + MongoDB apps that aggregate data from multiple sources into one view. Built when no off-the-shelf tool fits the workflow.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFFERENTIATOR -->
+  <section class="differentiator">
+    <div class="quote">
+      I'm not a no-code consultant. I write the <span class="accent">code</span> when no-code can't handle it — rate limits, custom auth, complex payloads, edge cases. The result is automations that <span class="accent">don't break</span> the moment your tools change.
+    </div>
+    <div class="quote-meta">— how I work</div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section>
+    <div class="section-header">
+      <span class="num">02 ——</span>
+      <h2>Selected <span class="accent">work</span></h2>
+    </div>
+
+    <div class="project">
+      <div class="meta">
+        <div class="index">Project / 001</div>
+        <h3>Unified Inbox<br/>Dashboard</h3>
+        <div class="stack">
+          <span>Node.js</span>
+          <span>Express</span>
+          <span>MongoDB</span>
+          <span>GraphQL</span>
+          <span>REST</span>
+        </div>
+      </div>
+      <div class="body">
+        <p class="lead">A multi-platform conversation aggregator that pulls inbound messages from four different services into a single dashboard.</p>
+        <p>The client was managing brand conversations across multiple messaging platforms with different APIs, auth flows, and message schemas. Each platform had its own quirks — one used cookie-based auth with a short-lived token, another required webhook ingestion, a third had a polling-only interface.</p>
+        <ul>
+          <li>Built normalization layer to unify message schemas across 4 platforms</li>
+          <li>Implemented auto token refresh on a 50-minute interval to avoid auth drops</li>
+          <li>Per-platform error handling and retry logic for failed message fetches</li>
+          <li>Single Express server with platform-specific service modules</li>
+        </ul>
+        <div class="outcomes">
+          <div class="outcomes-label">Outcomes</div>
+          <ul>
+            <li>Replaced the habit of switching between 4 separate apps with a single tab</li>
+            <li>Cut average time-to-first-reply by an estimated 60–70%</li>
+            <li>Auto token refresh eliminated daily manual re-auth across two platforms</li>
+            <li>Running stable in production since launch with no missed message incidents</li>
+          </ul>
+        </div>
+        <div class="diagram"><img src="unified-inbox-screenshot.png" alt="Unified Inbox dashboard showing aggregated conversations from multiple platforms" /></div>
+        <div class="diagram" style="margin-top:16px;"><img src="unified-inbox-dashboard.svg" alt="Unified Inbox architecture diagram" /></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="meta">
+        <div class="index">Project / 002</div>
+        <h3>AI Smart-Reply Agent</h3>
+        <div class="stack">
+          <span>Node.js</span>
+          <span>Claude API</span>
+          <span>GraphQL</span>
+          <span>PM2</span>
+        </div>
+      </div>
+      <div class="body">
+        <p class="lead">An auto-reply bot for a third-party messaging platform that classifies inbound brand messages and responds with smart, context-aware replies.</p>
+        <p>The client was getting 30+ inbound brand inquiries per day and replying manually, often with delays. I reverse-engineered the platform's internal GraphQL API (cookie auth, undocumented token refresh flow), built a Node.js service that polls for new messages, classifies them by intent, and sends a templated reply customized to the inquiry type.</p>
+        <ul>
+          <li>Handles 7 distinct inquiry categories (rates, portfolio, booking, retainers, etc)</li>
+          <li>Templated responses with LLM-assisted personalization to avoid robotic feel</li>
+          <li>Runs 24/7 under PM2 with Slack alerts on errors or auth expiry</li>
+          <li>Reduced response time from hours to seconds</li>
+        </ul>
+        <div class="outcomes">
+          <div class="outcomes-label">Outcomes</div>
+          <ul>
+            <li>~30 inbound inquiries handled automatically per day</li>
+            <li>Estimated 1.5–2 hours of manual reply work saved daily</li>
+            <li>Response time dropped from several hours to under 30 seconds</li>
+            <li>Smart classification routes ~85% of inquiries to the right template on first pass</li>
+          </ul>
+        </div>
+        <div class="diagram"><img src="pm2-screenshot.png" alt="PM2 process list showing automation bots running in production" /></div>
+        <div class="diagram" style="margin-top:16px;"><img src="smart-reply-flow.svg" alt="AI Smart-Reply Agent flow diagram" /></div>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="file">classify-message.js</span>
+            <span class="lang">node.js</span>
+          </div>
+<pre><span class="com">// classify inbound message → route to template</span>
+<span class="kw">async function</span> <span class="fn">classifyAndReply</span>(<span class="var">message</span>) {
+  <span class="kw">const</span> <span class="var">intent</span> = <span class="kw">await</span> <span class="fn">classifyIntent</span>(<span class="var">message</span>.body);
+
+  <span class="kw">if</span> (!<span class="var">TEMPLATES</span>[<span class="var">intent</span>]) {
+    <span class="kw">await</span> <span class="fn">slackAlert</span>(<span class="str">'unknown intent: '</span> + <span class="var">intent</span>);
+    <span class="kw">return</span>;
+  }
+
+  <span class="kw">const</span> <span class="var">reply</span> = <span class="kw">await</span> <span class="fn">personalize</span>(<span class="var">TEMPLATES</span>[<span class="var">intent</span>], <span class="var">message</span>);
+  <span class="kw">await</span> <span class="fn">sendReply</span>(<span class="var">message</span>.threadId, <span class="var">reply</span>);
+
+  <span class="fn">log</span>({ <span class="var">intent</span>, <span class="var">threadId</span>: <span class="var">message</span>.threadId, <span class="var">at</span>: <span class="fn">Date</span>.<span class="fn">now</span>() });
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="meta">
+        <div class="index">Project / 003</div>
+        <h3>Auto-Apply Agent</h3>
+        <div class="stack">
+          <span>Node.js</span>
+          <span>REST</span>
+          <span>Slack API</span>
+          <span>Cron</span>
+        </div>
+      </div>
+      <div class="body">
+        <p class="lead">A rule-based agent that filters inbound campaigns from a creator marketplace and auto-applies to qualified ones, then pushes summaries to Slack.</p>
+        <p>The marketplace had hundreds of new campaigns daily, most of which didn't match the client's criteria (payout floor, job type, certificate status). Reviewing manually was eating into actual creative work time. I built a worker that pulls new campaigns on a schedule, runs them through a strict rule filter, applies to the qualified ones via the platform's internal API, and posts structured summaries to specific Slack channels for the team to review.</p>
+        <ul>
+          <li>Strict rule-based filtering — no AI hallucination risk on apply decisions</li>
+          <li>Structured Slack summaries grouped by campaign type</li>
+          <li>Audit log of every application sent, for client review</li>
+          <li>Automated 200+ daily evaluations down to ~10 actually-relevant applications</li>
+        </ul>
+        <div class="outcomes">
+          <div class="outcomes-label">Outcomes</div>
+          <ul>
+            <li>200+ campaigns evaluated daily, ~95% filtered out automatically</li>
+            <li>Estimated 3–4 hours of manual review work saved per day</li>
+            <li>Zero false-positive applications since the rule filter went strict</li>
+            <li>Slack summaries gave the team visibility without anyone watching the platform</li>
+          </ul>
+        </div>
+        <div class="diagram"><img src="slack-summary-screenshot.png" alt="Slack channel showing structured auto-apply summaries from the bot" /></div>
+        <div class="diagram" style="margin-top:16px;"><img src="auto-apply-slack-summary.svg" alt="Auto-Apply Agent architecture diagram" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENT -->
+  <section>
+    <div class="section-header">
+      <span class="num">03 ——</span>
+      <h2>Recently <span class="accent">shipped</span></h2>
+    </div>
+    <ul class="recent-list">
+      <li>
+        <span class="date">Apr 2026</span>
+        <span class="desc"><strong>Auto-apply tracker.</strong> Built a rule-based agent that filters 200+ daily campaigns down to ~10 qualified ones, with structured Slack delivery and audit logging.</span>
+      </li>
+      <li>
+        <span class="date">Mar 2026</span>
+        <span class="desc"><strong>AI smart-reply agent.</strong> Reverse-engineered an undocumented GraphQL auth flow (cookie + 50-min token refresh), shipped a 24/7 Node.js classifier handling 7 inquiry categories.</span>
+      </li>
+      <li>
+        <span class="date">Feb 2026</span>
+        <span class="desc"><strong>Unified inbox dashboard.</strong> Express + MongoDB aggregator pulling conversations from 4 platforms into a single UI with per-platform normalization.</span>
+      </li>
+      <li>
+        <span class="date">Jan 2026</span>
+        <span class="desc"><strong>Reddit job monitor.</strong> Chrome extension scanning 10 subreddits hourly for new opportunities, with structured alerts.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="section-header">
+      <span class="num">04 ——</span>
+      <h2>Stack &amp; <span class="accent">tools</span></h2>
+    </div>
+    <div class="stack-groups">
+      <div class="stack-group">
+        <div class="group-label">Backend &amp; Runtime</div>
+        <div class="group-items">
+          <div class="group-item"><span class="name">Node.js</span><span class="desc">primary runtime</span></div>
+          <div class="group-item"><span class="name">Express</span><span class="desc">web servers, dashboards</span></div>
+          <div class="group-item"><span class="name">MongoDB</span><span class="desc">persistent state</span></div>
+          <div class="group-item"><span class="name">PM2</span><span class="desc">production process mgmt</span></div>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="group-label">Infrastructure</div>
+        <div class="group-items">
+          <div class="group-item"><span class="name">DigitalOcean</span><span class="desc">VPS deployment</span></div>
+          <div class="group-item"><span class="name">Ubuntu</span><span class="desc">server admin</span></div>
+          <div class="group-item"><span class="name">Cron</span><span class="desc">scheduled workers</span></div>
+          <div class="group-item"><span class="name">SSH / shell</span><span class="desc">remote ops</span></div>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="group-label">AI &amp; LLMs</div>
+        <div class="group-items">
+          <div class="group-item"><span class="name">Claude API</span><span class="desc">primary LLM</span></div>
+          <div class="group-item"><span class="name">OpenAI API</span><span class="desc">embeddings, structured out</span></div>
+          <div class="group-item"><span class="name">Prompt engineering</span><span class="desc">production-grade prompts</span></div>
+          <div class="group-item"><span class="name">Agent loops</span><span class="desc">multi-step tool use</span></div>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="group-label">APIs &amp; Integration</div>
+        <div class="group-items">
+          <div class="group-item"><span class="name">REST + GraphQL</span><span class="desc">API integration</span></div>
+          <div class="group-item"><span class="name">Webhooks</span><span class="desc">event-driven workflows</span></div>
+          <div class="group-item"><span class="name">Slack API</span><span class="desc">team-facing automations</span></div>
+          <div class="group-item"><span class="name">Discord.js</span><span class="desc">bot development</span></div>
+        </div>
+      </div>
+      <div class="stack-group">
+        <div class="group-label">Workflow Tools</div>
+        <div class="group-items">
+          <div class="group-item"><span class="name">Zapier</span><span class="desc">no-code prototyping</span></div>
+          <div class="group-item"><span class="name">Make</span><span class="desc">visual workflows</span></div>
+          <div class="group-item"><span class="name">Chrome Extensions</span><span class="desc">browser automation</span></div>
+          <div class="group-item"><span class="name">Reverse engineering</span><span class="desc">internal API discovery</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <span class="num">05 ——</span>
+      <h2>About <span class="accent">me</span></h2>
+    </div>
+    <div class="about">
+      <div>
+        <p>I'm a <strong>BSIT student</strong> based in the Philippines, currently working as the technical operator for a US-based content creator client.</p>
+        <p>My day-to-day is a mix of building new automations, maintaining the ones already in production, and figuring out which manual workflow is the next one to kill. I work most comfortably when I'm given a problem instead of a spec — the part I enjoy is mapping the workflow, finding the bottleneck, and shipping the smallest version that works.</p>
+        <p>Outside client work I'm in school full-time taking <strong>DBMS, Java, C, and Discrete Math</strong>. The classroom side keeps the fundamentals sharp; the client side keeps the edges practical.</p>
+        <p>I'm available for <strong>full-time work</strong>. If you've got a workflow that should be automated and isn't, I'd like to hear about it.</p>
+      </div>
+      <div class="terminal">
+        <div><span class="prompt">$</span>whoami</div>
+        <div class="out">mark_jherico_magno</div>
+        <div style="margin-top:12px;"><span class="prompt">$</span>uptime</div>
+        <div class="out"><span>10 months</span> shipping production automations</div>
+        <div style="margin-top:12px;"><span class="prompt">$</span>status --current</div>
+        <div class="out">building · learning · open to work</div>
+        <div style="margin-top:12px;"><span class="prompt">$</span>availability</div>
+        <div class="out"><span>full-time</span> · async-friendly · open to remote</div>
+        <div style="margin-top:12px;"><span class="prompt">$</span> <span class="blink"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2>Let's <span class="accent">build</span> something.</h2>
+    <p>Available for full-time work. Async communication preferred.</p>
+    <div class="links">
+      <a href="mailto:markjhericomagno@gmail.com">
+        <span class="label">Email</span>
+        <span class="val">markjhericomagno@gmail.com</span>
+      </a>
+      <a href="https://www.onlinejobs.ph/jobseekers/info/4192534" target="_blank" rel="noopener">
+        <span class="label">OnlineJobs</span>
+        <span class="val">profile · /4192534</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div>© 2026 Mark Jherico Magno</div>
+  <div>Built with Node.js, coffee, and stubbornness.</div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('section');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => { r.classList.add('reveal'); obs.observe(r); });
+</script>
+</body>
+</html>

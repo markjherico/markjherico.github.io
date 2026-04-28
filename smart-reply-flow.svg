@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-family="'JetBrains Mono', monospace">
+  <defs>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7cf57c"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="480" fill="#0a0a0a"/>
+  <rect width="800" height="480" fill="url(#grid2)" opacity="0.4"/>
+
+  <!-- Title -->
+  <text x="32" y="40" fill="#888" font-size="11" letter-spacing="2">AI SMART-REPLY AGENT / FLOW</text>
+  <line x1="32" y1="52" x2="200" y2="52" stroke="#7cf57c" stroke-width="1"/>
+
+  <!-- Inbound Message -->
+  <text x="32" y="90" fill="#555" font-size="10" letter-spacing="1.5">01 · INBOUND</text>
+  <g>
+    <rect x="32" y="105" width="180" height="80" fill="#131313" stroke="#2a2a2a"/>
+    <text x="48" y="130" fill="#7cf57c" font-size="11">// new brand message</text>
+    <text x="48" y="152" fill="#e8e8e8" font-size="13">Polling Worker</text>
+    <text x="48" y="170" fill="#888" font-size="10">GraphQL query · 30s tick</text>
+  </g>
+
+  <line x1="212" y1="145" x2="252" y2="145" stroke="#7cf57c" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- Classifier -->
+  <text x="252" y="90" fill="#555" font-size="10" letter-spacing="1.5">02 · CLASSIFY</text>
+  <g>
+    <rect x="252" y="105" width="180" height="80" fill="#131313" stroke="#7cf57c"/>
+    <text x="268" y="130" fill="#7cf57c" font-size="11">// LLM intent classifier</text>
+    <text x="268" y="152" fill="#e8e8e8" font-size="13">Claude API</text>
+    <text x="268" y="170" fill="#888" font-size="10">7-class output · JSON</text>
+  </g>
+
+  <line x1="432" y1="145" x2="472" y2="145" stroke="#7cf57c" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- Template Selector -->
+  <text x="472" y="90" fill="#555" font-size="10" letter-spacing="1.5">03 · ROUTE</text>
+  <g>
+    <rect x="472" y="105" width="180" height="80" fill="#131313" stroke="#2a2a2a"/>
+    <text x="488" y="130" fill="#7cf57c" font-size="11">// template selector</text>
+    <text x="488" y="152" fill="#e8e8e8" font-size="13">Reply Builder</text>
+    <text x="488" y="170" fill="#888" font-size="10">template + LLM personalize</text>
+  </g>
+
+  <!-- Down arrow to Send -->
+  <line x1="562" y1="185" x2="562" y2="225" stroke="#7cf57c" stroke-width="1.5" marker-end="url(#arrow2)"/>
+
+  <!-- Send Reply -->
+  <g>
+    <rect x="472" y="232" width="180" height="64" fill="#131313" stroke="#2a2a2a"/>
+    <text x="488" y="256" fill="#e8e8e8" font-size="13">Send Reply</text>
+    <text x="488" y="274" fill="#888" font-size="10">GraphQL mutation</text>
+  </g>
+
+  <!-- 7 Classes panel (right) -->
+  <text x="688" y="90" fill="#555" font-size="10" letter-spacing="1.5">CLASSES</text>
+  <g>
+    <rect x="688" y="105" width="80" height="190" fill="#131313" stroke="#1f1f1f"/>
+    <text x="700" y="125" fill="#7cf57c" font-size="9">[1] rates</text>
+    <text x="700" y="143" fill="#7cf57c" font-size="9">[2] portfolio</text>
+    <text x="700" y="161" fill="#7cf57c" font-size="9">[3] booking</text>
+    <text x="700" y="179" fill="#7cf57c" font-size="9">[4] retainer</text>
+    <text x="700" y="197" fill="#7cf57c" font-size="9">[5] dedicated</text>
+    <text x="700" y="215" fill="#7cf57c" font-size="9">[6] interview</text>
+    <text x="700" y="233" fill="#7cf57c" font-size="9">[7] general</text>
+    <line x1="696" y1="248" x2="760" y2="248" stroke="#1f1f1f"/>
+    <text x="700" y="265" fill="#888" font-size="9">→ template</text>
+    <text x="700" y="283" fill="#888" font-size="9">→ Calendly</text>
+  </g>
+
+  <!-- Side outputs -->
+  <line x1="652" y1="264" x2="688" y2="200" stroke="#555" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+
+  <!-- PM2 / Slack alerts (bottom row) -->
+  <text x="32" y="335" fill="#555" font-size="10" letter-spacing="1.5">RUNTIME · MONITORING</text>
+
+  <g>
+    <rect x="32" y="350" width="220" height="56" fill="#131313" stroke="#2a2a2a"/>
+    <text x="48" y="374" fill="#e8e8e8" font-size="12">PM2 Process Manager</text>
+    <text x="48" y="390" fill="#888" font-size="10">24/7 · auto-restart on crash</text>
+  </g>
+
+  <g>
+    <rect x="272" y="350" width="220" height="56" fill="#131313" stroke="#2a2a2a"/>
+    <text x="288" y="374" fill="#e8e8e8" font-size="12">Token Refresh</text>
+    <text x="288" y="390" fill="#888" font-size="10">50min interval · auto re-auth</text>
+  </g>
+
+  <g>
+    <rect x="512" y="350" width="220" height="56" fill="#131313" stroke="#2a2a2a"/>
+    <text x="528" y="374" fill="#f5d77c" font-size="12">Slack Alerts</text>
+    <text x="528" y="390" fill="#888" font-size="10">on errors · auth expiry</text>
+  </g>
+
+  <!-- Stack label -->
+  <text x="744" y="40" text-anchor="end" fill="#555" font-size="10">Node.js · Claude · PM2</text>
+
+  <!-- Footer note -->
+  <text x="32" y="445" fill="#555" font-size="10">Response time: hours → seconds</text>
+</svg>

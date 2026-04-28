@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-family="'JetBrains Mono', monospace">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7cf57c"/>
+    </marker>
+    <marker id="arrow-dim" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="480" fill="#0a0a0a"/>
+  <rect width="800" height="480" fill="url(#grid)" opacity="0.4"/>
+
+  <!-- Title -->
+  <text x="32" y="40" fill="#888" font-size="11" letter-spacing="2">UNIFIED INBOX / SYSTEM ARCHITECTURE</text>
+  <line x1="32" y1="52" x2="200" y2="52" stroke="#7cf57c" stroke-width="1"/>
+
+  <!-- LEFT: 4 Source Platforms -->
+  <text x="32" y="90" fill="#555" font-size="10" letter-spacing="1.5">SOURCES</text>
+
+  <g>
+    <rect x="32" y="105" width="160" height="56" fill="#131313" stroke="#2a2a2a"/>
+    <text x="48" y="128" fill="#e8e8e8" font-size="13">Platform A</text>
+    <text x="48" y="146" fill="#888" font-size="10">REST · polling</text>
+  </g>
+
+  <g>
+    <rect x="32" y="175" width="160" height="56" fill="#131313" stroke="#2a2a2a"/>
+    <text x="48" y="198" fill="#e8e8e8" font-size="13">Platform B</text>
+    <text x="48" y="216" fill="#888" font-size="10">GraphQL · cookie auth</text>
+  </g>
+
+  <g>
+    <rect x="32" y="245" width="160" height="56" fill="#131313" stroke="#2a2a2a"/>
+    <text x="48" y="268" fill="#e8e8e8" font-size="13">Platform C</text>
+    <text x="48" y="286" fill="#888" font-size="10">Webhook ingestion</text>
+  </g>
+
+  <g>
+    <rect x="32" y="315" width="160" height="56" fill="#131313" stroke="#2a2a2a"/>
+    <text x="48" y="338" fill="#e8e8e8" font-size="13">Platform D</text>
+    <text x="48" y="356" fill="#888" font-size="10">REST · WebSocket</text>
+  </g>
+
+  <!-- Arrows from sources to normalizer -->
+  <line x1="192" y1="133" x2="296" y2="200" stroke="#7cf57c" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.8"/>
+  <line x1="192" y1="203" x2="296" y2="220" stroke="#7cf57c" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.8"/>
+  <line x1="192" y1="273" x2="296" y2="240" stroke="#7cf57c" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.8"/>
+  <line x1="192" y1="343" x2="296" y2="260" stroke="#7cf57c" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.8"/>
+
+  <!-- CENTER: Normalization Layer -->
+  <text x="304" y="170" fill="#555" font-size="10" letter-spacing="1.5">NORMALIZATION LAYER</text>
+  <g>
+    <rect x="304" y="184" width="200" height="92" fill="#131313" stroke="#7cf57c" stroke-width="1"/>
+    <text x="320" y="210" fill="#7cf57c" font-size="12">// service modules</text>
+    <text x="320" y="232" fill="#e8e8e8" font-size="13">Unified Schema</text>
+    <line x1="320" y1="244" x2="488" y2="244" stroke="#1f1f1f"/>
+    <text x="320" y="260" fill="#888" font-size="10">{ id, platform, sender,</text>
+    <text x="320" y="272" fill="#888" font-size="10">  body, ts, thread_id }</text>
+  </g>
+
+  <!-- Arrow to MongoDB -->
+  <line x1="404" y1="276" x2="404" y2="320" stroke="#7cf57c" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- MongoDB -->
+  <g>
+    <rect x="334" y="328" width="140" height="48" fill="#131313" stroke="#2a2a2a"/>
+    <text x="350" y="350" fill="#e8e8e8" font-size="12">MongoDB</text>
+    <text x="350" y="366" fill="#888" font-size="10">conversations / messages</text>
+  </g>
+
+  <!-- RIGHT: Express + UI -->
+  <text x="568" y="170" fill="#555" font-size="10" letter-spacing="1.5">PRESENTATION</text>
+  <g>
+    <rect x="568" y="184" width="200" height="56" fill="#131313" stroke="#2a2a2a"/>
+    <text x="584" y="208" fill="#e8e8e8" font-size="13">Express Server</text>
+    <text x="584" y="224" fill="#888" font-size="10">REST API · port 3001</text>
+  </g>
+
+  <g>
+    <rect x="568" y="252" width="200" height="56" fill="#131313" stroke="#2a2a2a"/>
+    <text x="584" y="276" fill="#e8e8e8" font-size="13">Dashboard UI</text>
+    <text x="584" y="292" fill="#888" font-size="10">HTML · vanilla JS</text>
+  </g>
+
+  <!-- Arrows from MongoDB to Express -->
+  <line x1="474" y1="352" x2="668" y2="246" stroke="#7cf57c" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.8"/>
+  <line x1="668" y1="240" x2="668" y2="252" stroke="#7cf57c" stroke-width="1.5"/>
+
+  <!-- Token Refresh Worker (bottom) -->
+  <g>
+    <rect x="32" y="400" width="736" height="48" fill="#131313" stroke="#2a2a2a" stroke-dasharray="4,4"/>
+    <text x="48" y="423" fill="#f5d77c" font-size="12">⟲ Token Refresh Worker</text>
+    <text x="48" y="439" fill="#888" font-size="10">cron · 50min interval · refreshes auth across Platform A &amp; B</text>
+  </g>
+
+  <line x1="112" y1="400" x2="112" y2="161" stroke="#f5d77c" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+  <line x1="112" y1="231" x2="112" y2="231" stroke="#f5d77c" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+
+  <!-- PM2 / VPS label -->
+  <text x="744" y="40" text-anchor="end" fill="#555" font-size="10">DigitalOcean VPS · PM2</text>
+</svg>
